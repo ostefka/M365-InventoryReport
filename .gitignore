@@ -1,0 +1,32 @@
+.azure-cli/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.Python
+
+# Generated report output (CONTAINS REAL TENANT DATA!)
+*.docx
+*.xlsx
+tenant_data.json
+*_data.json
+*_Inventory_Report_*
+*_Migration_Scope_*
+
+# Secrets / local config
+.env
+*.env
+*.secret
+credentials.json
+config.local.json
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
