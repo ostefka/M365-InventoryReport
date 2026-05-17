@@ -223,15 +223,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the detailed design.
 
 ---
 
-## Security notes
-
-- **Never commit `tenant_data.json` or any generated `.xlsx` / `.docx` file** — they contain real tenant data (users, group names, mailbox sizes, policy content). The included `.gitignore` excludes them.
-- **Never commit a client secret.** Keep secrets in environment variables, a password manager, or Key Vault. The CLI accepts `--client-secret` from the command line.
-- All Graph permissions used are **read-only** except `ConfigurationMonitoring.ReadWrite.All` (which only creates snapshot jobs — the returned data is read-only configuration).
-- The app uses `signInAudience = AzureADMyOrg`, so it can only be used in the tenant where it was created.
-
----
-
 ## License
 
 [MIT](./LICENSE)
