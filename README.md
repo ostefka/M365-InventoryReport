@@ -55,11 +55,13 @@ The output file is named `<OrgName>_Migration_Scope_<YYYYMMDD>.xlsx`.
 ### 1. Create the app
 
 ```powershell
-az login --tenant <TENANT_ID>
+az login --tenant <TENANT_ID> --allow-no-subscriptions
 python setup_app.py                        # uses default name "M365-TenantInventoryReport"
 # or:
 python setup_app.py --name "MyOwnAppName"
 ```
+
+> **`--allow-no-subscriptions` is important.** This tool only uses Microsoft Graph (M365 APIs); it does **not** need any Azure subscription. Many M365 tenants have no Azure subscriptions at all, and without this flag `az login` will fail with *"No subscriptions found"*.
 
 The script:
 - Creates the app registration (or reuses one with the same name)
@@ -214,6 +216,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the detailed design.
 
 | Problem | Cause | Fix |
 |---------|-------|-----|
+| `az login` fails with "No subscriptions found" | Tenant has no Azure subscriptions (normal for M365-only tenants) | Use `az login --tenant <TID> --allow-no-subscriptions` |
 | EXO/SPO/OneDrive/Teams sheets empty | Missing `Reports.Read.All` | Use client credentials auth, not `--az-cli` |
 | SPO shows sites but no URLs | Tenant privacy obfuscates usage reports | SPO uses `getAllSites` API — confirm `Sites.Read.All` is granted |
 | TCM returns 403 | Missing `ConfigurationMonitoring.ReadWrite.All` | Grant the permission and admin consent |
